@@ -1,0 +1,50 @@
+import nltk
+from nltk.chat.util import Chat, reflections
+
+# NLTK data download (first time only)
+nltk.download('punkt')
+
+# ---------- Step 1: Define chatbot patterns ----------
+pairs = [
+    [
+        r"(hi|hello|hey)",
+        ["Hello! How can I help you?", "Hi there! Ask me anything."]
+    ],
+    [
+        r"what is your name ?",
+        ["I am a CODTECH AI Chatbot."]
+    ],
+    [
+        r"what is nlp ?",
+        ["NLP stands for Natural Language Processing. It helps computers understand human language."]
+    ],
+    [
+        r"what is ai ?",
+        ["AI stands for Artificial Intelligence. It enables machines to think like humans."]
+    ],
+    [
+        r"who created you ?",
+        ["I was created using Python and NLTK for a CODTECH internship project."]
+    ],
+    [
+        r"how are you ?",
+        ["I am fine! Thank you for asking."]
+    ],
+    [
+        r"(bye|exit|quit)",
+        ["Goodbye! Have a great day."]
+    ],
+    [
+        r"(.*)",
+        ["Sorry, I didn't understand that. Can you rephrase?"]
+    ]
+]
+
+# ---------- Step 2: Create chatbot ----------
+chatbot = Chat(pairs, reflections)
+
+# ---------- Step 3: Start conversation ----------
+print("CODTECH AI Chatbot")
+print("Type 'bye' to exit")
+
+chatbot.converse()
